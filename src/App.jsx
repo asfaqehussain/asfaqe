@@ -12,7 +12,7 @@ import ScrollProgress from './components/ScrollProgress';
 export default function App() {
   return (
     <ThemeProvider>
-      <div className="relative min-h-screen overflow-x-hidden">
+      <div className="relative min-h-screen overflow-x-clip">
         <ScrollProgress />
         <div className="atmosphere" aria-hidden="true" />
         <div className="bg-grid" aria-hidden="true" />

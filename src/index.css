@@ -156,6 +156,71 @@
   }
 }
 
+@layer components {
+  /* Gentle idle float on the hero art */
+  .hero-float {
+    animation: hero-float 6s ease-in-out infinite;
+    transform-style: preserve-3d;
+  }
+
+  @keyframes hero-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -14px; }
+  }
+
+  /* Light sweep across the primary button */
+  .btn-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+    translate: -120% 0;
+    animation: btn-shine 3.2s var(--ease-in-out) infinite 1.5s;
+  }
+
+  @keyframes btn-shine {
+    0% { translate: -120% 0; }
+    45%, 100% { translate: 120% 0; }
+  }
+
+  /* Rotating glow border on the award card */
+  .award-glow::before {
+    content: '';
+    position: absolute;
+    inset: -40%;
+    z-index: -1;
+    background: conic-gradient(from 0deg, transparent 0 70%, color-mix(in srgb, var(--signal) 45%, transparent), transparent);
+    animation: spin-slow 8s linear infinite;
+  }
+
+  .award-glow::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: inherit;
+  }
+
+  .award-glow {
+    isolation: isolate;
+  }
+
+  @keyframes spin-slow {
+    to { rotate: 360deg; }
+  }
+
+  /* Stacked cards must be opaque so the ones underneath don't show through */
+  .dark .stack-card .panel {
+    background: color-mix(in srgb, var(--bg) 87.5%, white 12.5%);
+  }
+
+  .tilt-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -185,6 +250,12 @@
 
   .nav-link::after {
     transition: none;
+  }
+
+  .hero-float,
+  .btn-shine::after,
+  .award-glow::before {
+    animation: none;
   }
 }
 

@@ -97,9 +97,9 @@ export const projects = [
         id: 5,
         title: "OtterBoutMyDay",
         description: "Child therapy app for speech, occupational, and physical therapy notes and home exercises. Subscriptions via in-app purchase, with a 30% gain in API and render performance.",
-        image: "/work/otter-shot.png",
-        icon: "/work/otter-icon.jpg",
-        fit: "cover",
+        image: "/work/otter-icon.jpg",
+        fit: "contain",
+        wash: "radial-gradient(circle at 50% 45%, #e6fbfb 0%, #9fe0e2 58%, #5cc3c8 100%)",
         tags: ["React Native", "In-app purchases", "Socket.IO", "Subscriptions"],
         links: [
             { href: "https://apps.apple.com/us/app/otterboutmyday/id6479358174", label: "App Store" },

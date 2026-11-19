@@ -1,4 +1,5 @@
 import { personalInfo } from '../data/portfolioData';
+import Reveal from './Reveal';
 
 const links = [
     { label: 'GitHub', href: personalInfo.social.github },
@@ -9,7 +10,7 @@ const links = [
 export default function Footer() {
     return (
         <footer className="border-t border-line py-10">
-            <div className="shell flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <Reveal className="shell flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-sm text-muted">
                     {personalInfo.name} © {new Date().getFullYear()}
                 </p>
@@ -25,7 +26,7 @@ export default function Footer() {
                         </a>
                     ))}
                 </div>
-            </div>
+            </Reveal>
         </footer>
     );
 }

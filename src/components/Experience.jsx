@@ -3,6 +3,8 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { experience } from '../data/portfolioData';
 import MaskText from './MaskText';
 import Reveal from './Reveal';
+import TiltCard from './TiltCard';
+import { fadeUp, staggerParent } from './motion';
 
 export default function Experience() {
     const listRef = useRef(null);
@@ -26,13 +28,18 @@ export default function Experience() {
                 <ol ref={listRef} className="relative mt-10 space-y-4">
                     <motion.div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-y-0 left-0 w-px origin-top bg-line"
+                        className="pointer-events-none absolute inset-y-0 left-0 w-0.5 origin-top bg-gradient-to-b from-signal via-signal to-line"
                         style={{ transform: reduceMotion ? 'scaleY(1)' : scale, transformOrigin: 'top' }}
                     />
                     {experience.map((job, index) => (
                         <li key={job.id}>
-                            <Reveal delay={index * 0.05} className="panel grid gap-4 p-5 md:grid-cols-[auto_1fr] md:p-7">
-                            <div className="flex h-16 w-40 items-center justify-center rounded-xl bg-white px-3">
+                            <Reveal from={index % 2 ? 'right' : 'left'} className="relative pl-6 md:pl-8">
+                            <span
+                                aria-hidden="true"
+                                className="absolute left-0 top-9 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-signal bg-[var(--bg)] shadow-[0_0_0_4px_color-mix(in_srgb,var(--signal)_18%,transparent)]"
+                            />
+                            <TiltCard max={4} className="panel p-5 md:p-7" innerClassName="grid gap-4 md:grid-cols-[auto_1fr]">
+                            <div className="flex h-16 w-40 items-center justify-center rounded-xl bg-white px-3 transition-transform duration-300 group-hover:scale-105">
                                 <img
                                     src={job.logo}
                                     alt=""
@@ -54,14 +61,21 @@ export default function Experience() {
                                         {job.duration}, {job.location}
                                     </p>
                                 </div>
-                                <ul className="mt-4 space-y-2">
+                                <motion.ul
+                                    className="mt-4 space-y-2"
+                                    variants={staggerParent(0.07, 0.25)}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: false, amount: 0.3 }}
+                                >
                                     {job.highlights.map((point) => (
-                                        <li key={point} className="text-sm leading-relaxed text-muted">
+                                        <motion.li key={point} variants={fadeUp(reduceMotion, 10)} className="text-sm leading-relaxed text-muted">
                                             {point}
-                                        </li>
+                                        </motion.li>
                                     ))}
-                                </ul>
+                                </motion.ul>
                             </div>
+                            </TiltCard>
                             </Reveal>
                         </li>
                     ))}

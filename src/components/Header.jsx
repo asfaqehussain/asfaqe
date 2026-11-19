@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
 import { FiMenu, FiX } from 'react-icons/fi';
 import ThemeToggle from './ThemeToggle';
 
@@ -15,7 +15,15 @@ export default function Header() {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
     const [active, setActive] = useState('');
+    const [hidden, setHidden] = useState(false);
     const reduceMotion = useReducedMotion();
+    const { scrollY } = useScroll();
+
+    // Slide away while scrolling down, come back on any scroll up.
+    useMotionValueEvent(scrollY, 'change', (current) => {
+        const previous = scrollY.getPrevious() ?? 0;
+        setHidden(current > previous && current > 160 && !menuOpen);
+    });
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 8);
@@ -49,7 +57,10 @@ export default function Header() {
         }`;
 
     return (
-        <header
+        <motion.header
+            initial={reduceMotion ? false : { y: -80, opacity: 0 }}
+            animate={{ y: hidden && !reduceMotion ? '-100%' : '0%', opacity: 1 }}
+            transition={{ duration: 0.35, ease: easeOut }}
             className={`fixed top-0 left-0 right-0 z-50 ${
                 scrolled
                     ? 'border-b border-line bg-[color-mix(in_srgb,var(--bg)_78%,transparent)] backdrop-blur-xl'
@@ -85,11 +96,13 @@ export default function Header() {
                 </div>
             </nav>
 
+            <AnimatePresence>
             {menuOpen && (
                 <motion.div
-                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'translateY(-8px)' }}
-                    animate={reduceMotion ? { opacity: 1 } : { opacity: 1, transform: 'translateY(0px)' }}
-                    transition={{ duration: 0.2, ease: easeOut }}
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12, filter: 'blur(4px)' }}
+                    animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, filter: 'blur(4px)' }}
+                    transition={{ duration: 0.25, ease: easeOut }}
                     className="shell origin-top pb-4 md:hidden"
                     style={{ transformOrigin: 'top' }}
                 >
@@ -109,6 +122,7 @@ export default function Header() {
                     </ul>
                 </motion.div>
             )}
-        </header>
+            </AnimatePresence>
+        </motion.header>
     );
 }

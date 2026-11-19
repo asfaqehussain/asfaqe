@@ -8,7 +8,7 @@ export default function Awards() {
     return (
         <section id="awards" className="scroll-mt-20 pb-8">
             <div className="shell">
-                <Reveal className="panel flex flex-col gap-4 p-6 md:flex-row md:items-center md:gap-10 md:p-8">
+                <Reveal from="scale" className="award-glow panel relative overflow-hidden flex flex-col gap-4 p-6 md:flex-row md:items-center md:gap-10 md:p-8">
                     <p className="font-display text-4xl font-semibold leading-[1.15] text-signal">{award.year}</p>
                     <div>
                         <h2 className="text-xl font-semibold tracking-tight">{award.title}</h2>
