@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { FiMoon, FiSun } from 'react-icons/fi';
-import { useTheme } from '../context/ThemeContext';
+import { useTheme } from '../context/theme';
 
 const easeOut = [0.23, 1, 0.32, 1];
 

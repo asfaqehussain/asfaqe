@@ -42,7 +42,9 @@ export default function Experience() {
                             <div className="flex h-16 w-40 items-center justify-center rounded-xl bg-white px-3 transition-transform duration-300 group-hover:scale-105">
                                 <img
                                     src={job.logo}
-                                    alt=""
+                                    alt={`${job.company} logo`}
+                                    loading="lazy"
+                                    decoding="async"
                                     className="max-h-12 max-w-full object-contain"
                                 />
                             </div>

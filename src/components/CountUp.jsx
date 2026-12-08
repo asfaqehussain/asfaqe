@@ -5,13 +5,10 @@ export default function CountUp({ to = 5, suffix = ' yrs' }) {
     const reduceMotion = useReducedMotion();
     const ref = useRef(null);
     const started = useRef(false);
-    const [value, setValue] = useState(reduceMotion ? to : 0);
+    const [value, setValue] = useState(0);
 
     useEffect(() => {
-        if (reduceMotion) {
-            setValue(to);
-            return undefined;
-        }
+        if (reduceMotion) return undefined;
 
         const node = ref.current;
         if (!node) return undefined;
@@ -39,7 +36,7 @@ export default function CountUp({ to = 5, suffix = ' yrs' }) {
 
     return (
         <span ref={ref}>
-            {value}
+            {reduceMotion ? to : value}
             {suffix}
         </span>
     );

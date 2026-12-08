@@ -12,9 +12,9 @@ const textLinks = [
 ];
 
 const facts = [
-    { value: '5 yrs', label: 'Shipping apps' },
-    { value: 'iOS + Android', label: 'React Native' },
-    { value: 'Ahmedabad', label: 'Based in India' },
+    { id: 'years', label: 'Experience' },
+    { id: 'stack', value: 'React Native', label: 'TypeScript' },
+    { id: 'location', value: 'Ahmedabad', label: 'India' },
 ];
 
 export default function Hero() {
@@ -26,7 +26,6 @@ export default function Hero() {
     const textY = useTransform(scrollYProgress, [0, 1], [0, -120]);
     const artY = useTransform(scrollYProgress, [0, 1], [0, -40]);
     const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-    const blur = useTransform(scrollYProgress, [0, 0.8], ['blur(0px)', 'blur(6px)']);
 
     // Mouse parallax on the art.
     const mx = useMotionValue(0);
@@ -56,7 +55,7 @@ export default function Hero() {
                 variants={staggerParent(0.12, 0.1)}
                 initial="hidden"
                 animate="show"
-                style={reduceMotion ? undefined : { y: textY, opacity: fade, filter: blur }}
+                style={reduceMotion ? undefined : { y: textY, opacity: fade }}
             >
                 <motion.div variants={item}>
                     <p className="inline-flex items-center gap-2 rounded-full border border-line bg-[color-mix(in_srgb,var(--bg)_70%,transparent)] px-3 py-1.5 text-sm text-muted backdrop-blur-md">
@@ -68,12 +67,19 @@ export default function Hero() {
                     </p>
                 </motion.div>
 
-                <MaskText as="h1" onLoad className="mt-6 max-w-xl font-display text-5xl font-semibold leading-[1.12] md:text-7xl">
+                <motion.p variants={item} className="mt-6 text-base font-semibold tracking-tight">
                     {personalInfo.name}
+                </motion.p>
+
+                <MaskText as="h1" onLoad className="mt-2 max-w-xl font-display text-4xl font-semibold leading-[1.12] sm:text-5xl md:text-6xl">
+                    {personalInfo.headline}
                 </MaskText>
 
-                <motion.p variants={item} className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-                    Software engineer. Five years shipping React Native apps: offline-first, real-time, payments.
+                <motion.p variants={item} className="mt-6 max-w-xl text-lg leading-relaxed">
+                    {personalInfo.subtitle}
+                </motion.p>
+                <motion.p variants={item} className="mt-3 max-w-xl text-base leading-relaxed text-muted">
+                    {personalInfo.summary}
                 </motion.p>
 
                 <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-1">
@@ -103,13 +109,13 @@ export default function Hero() {
                 <motion.dl variants={staggerParent(0.08)} className="mt-10 grid max-w-lg grid-cols-3 gap-3">
                     {facts.map((fact) => (
                         <motion.div
-                            key={fact.label}
+                            key={fact.id}
                             variants={popIn(reduceMotion)}
                             whileHover={reduceMotion ? undefined : { y: -4 }}
                             className="panel px-3 py-3"
                         >
                             <dt className="text-sm font-semibold">
-                                {fact.label === 'Shipping apps' ? <CountUp /> : fact.value}
+                                {fact.id === 'years' ? <CountUp to={personalInfo.yearsExperience} suffix="+ yrs" /> : fact.value}
                             </dt>
                             <dd className="mt-1 text-xs text-muted">{fact.label}</dd>
                         </motion.div>
@@ -129,8 +135,8 @@ export default function Hero() {
                     className="hero-float"
                     style={reduceMotion ? undefined : { x: artX, rotateX: artTiltX, rotateY: artTiltY }}
                 >
-                    <img src="/hero/developer-art-light.png?v=4" alt="" className="w-full dark:hidden" />
-                    <img src="/hero/developer-art.png?v=4" alt="" className="hidden w-full dark:block" />
+                    <img src="/hero/developer-art-light.png?v=4" alt="" width="944" height="686" decoding="async" fetchpriority="high" className="h-auto w-full dark:hidden" />
+                    <img src="/hero/developer-art.png?v=4" alt="" width="944" height="686" decoding="async" fetchpriority="high" className="hidden h-auto w-full dark:block" />
                 </motion.div>
             </motion.div>
         </section>

@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
 import { FiMenu, FiX } from 'react-icons/fi';
 import ThemeToggle from './ThemeToggle';
 
 const navLinks = [
     { name: 'Experience', href: '#experience', id: 'experience' },
+    { name: 'Skills', href: '#skills', id: 'skills' },
+    { name: 'Focus', href: '#focus', id: 'focus' },
     { name: 'Work', href: '#projects', id: 'projects' },
     { name: 'About', href: '#about', id: 'about' },
 ];
@@ -18,6 +20,37 @@ export default function Header() {
     const [hidden, setHidden] = useState(false);
     const reduceMotion = useReducedMotion();
     const { scrollY } = useScroll();
+    const headerRef = useRef(null);
+    const menuButtonRef = useRef(null);
+
+    useEffect(() => {
+        if (!menuOpen) return undefined;
+
+        const onKeyDown = (event) => {
+            if (event.key !== 'Escape') return;
+            setMenuOpen(false);
+            menuButtonRef.current?.focus();
+        };
+        const onPointerDown = (event) => {
+            if (!headerRef.current?.contains(event.target)) setMenuOpen(false);
+        };
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        document.addEventListener('keydown', onKeyDown);
+        document.addEventListener('pointerdown', onPointerDown);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            document.removeEventListener('keydown', onKeyDown);
+            document.removeEventListener('pointerdown', onPointerDown);
+        };
+    }, [menuOpen]);
+
+    useEffect(() => {
+        const media = window.matchMedia('(min-width: 768px)');
+        const onChange = () => media.matches && setMenuOpen(false);
+        media.addEventListener('change', onChange);
+        return () => media.removeEventListener('change', onChange);
+    }, []);
 
     // Slide away while scrolling down, come back on any scroll up.
     useMotionValueEvent(scrollY, 'change', (current) => {
@@ -58,6 +91,7 @@ export default function Header() {
 
     return (
         <motion.header
+            ref={headerRef}
             initial={reduceMotion ? false : { y: -80, opacity: 0 }}
             animate={{ y: hidden && !reduceMotion ? '-100%' : '0%', opacity: 1 }}
             transition={{ duration: 0.35, ease: easeOut }}
@@ -67,7 +101,13 @@ export default function Header() {
                     : 'bg-transparent'
             }`}
         >
-            <nav className="shell flex h-16 items-center justify-between">
+            <a
+                href="#main"
+                className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-signal focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
+            >
+                Skip to content
+            </a>
+            <nav className="shell flex h-16 items-center justify-between" aria-label="Main">
                 <a href="#home" className="inline-flex min-h-11 items-center text-base font-semibold tracking-tight">
                     Asfaqe
                 </a>
@@ -85,8 +125,10 @@ export default function Header() {
                 <div className="flex items-center gap-1">
                     <ThemeToggle />
                     <button
+                        ref={menuButtonRef}
                         type="button"
                         onClick={() => setMenuOpen((open) => !open)}
+                        aria-controls="mobile-menu"
                         className="press inline-flex h-11 w-11 items-center justify-center text-fg md:hidden"
                         aria-expanded={menuOpen}
                         aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -99,6 +141,7 @@ export default function Header() {
             <AnimatePresence>
             {menuOpen && (
                 <motion.div
+                    id="mobile-menu"
                     initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12, filter: 'blur(4px)' }}
                     animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
                     exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, filter: 'blur(4px)' }}

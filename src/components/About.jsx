@@ -1,8 +1,10 @@
-import { personalInfo } from '../data/portfolioData';
+import { awards, personalInfo } from '../data/portfolioData';
 import MaskText from './MaskText';
 import Reveal from './Reveal';
 
 export default function About() {
+    const award = awards[0];
+
     return (
         <section id="about" className="scroll-mt-20 py-16 md:py-24">
             <div className="shell">
@@ -16,7 +18,23 @@ export default function About() {
                 <div className="mt-10 grid gap-4 lg:grid-cols-[1.4fr_0.8fr]">
                     <Reveal className="panel p-6 md:p-8">
                         <p className="text-lg leading-relaxed text-muted">{personalInfo.bio}</p>
-                        <p className="mt-6 text-base">{personalInfo.education}</p>
+                        <dl className="mt-8 grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
+                            <div>
+                                <dt className="text-sm text-muted">Education</dt>
+                                <dd className="mt-1 text-base">{personalInfo.education}</dd>
+                            </div>
+                            {award && (
+                                <div>
+                                    <dt className="text-sm text-muted">Recognition</dt>
+                                    <dd className="mt-1 text-base">
+                                        <a href="#awards" className="transition-colors duration-150 hover:text-signal">
+                                            {award.title}, {award.year}
+                                        </a>
+                                        <span className="block text-sm text-muted">{award.org}</span>
+                                    </dd>
+                                </div>
+                            )}
+                        </dl>
                     </Reveal>
                     <Reveal delay={0.05} className="panel flex flex-col justify-between gap-6 p-6 md:p-8">
                         <div>
